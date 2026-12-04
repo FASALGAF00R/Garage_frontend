@@ -1,0 +1,719 @@
+/* Admin and manager panel styles. The layer order is set in user/user.css. */
+@layer legacy {
+  :root {
+    /* Change these three colors to restyle the whole admin panel. */
+    --color-1: #1b1f4b;
+    --color-2: #5b3fa8;
+    --color-3: #12767f;
+    --gradient: linear-gradient(135deg, var(--color-1) 0%, var(--color-2) 52%, var(--color-3) 100%);
+
+    --bg: #f4f5fb;
+    --text: #1a1f36;
+    --muted: #63698a;
+    --line: #e1e3ef;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: system-ui, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f5b942;
+    outline-offset: 2px;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .error {
+    background: #fdecea;
+    color: #a3231b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 14px;
+  }
+
+  .loading {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    color: var(--muted);
+  }
+
+  /* Login */
+  .login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--gradient);
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 20px 50px rgb(10 12 40 / 35%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .login-card label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin: 18px 0 6px;
+  }
+
+  .login-card input {
+    width: 100%;
+    border: 1px solid #c9ccdf;
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+
+  .password-field {
+    position: relative;
+  }
+
+  .password-field input {
+    padding-right: 68px;
+  }
+
+  .password-field button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: var(--color-2);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .primary {
+    margin-top: 22px;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px;
+    color: #fff;
+    font-weight: 700;
+    background: var(--gradient);
+  }
+
+  .primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  /* Admin panel */
+  .panel {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: linear-gradient(180deg, var(--color-1) 0%, var(--color-2) 55%, var(--color-3) 100%);
+    color: #fff;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 0 8px;
+  }
+
+  .brand small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sidebar nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .sidebar nav a:hover {
+    background: rgb(255 255 255 / 12%);
+  }
+
+  .sidebar nav a.active {
+    background: rgb(255 255 255 / 22%);
+    font-weight: 600;
+  }
+
+  .account {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .account span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 4px;
+  }
+
+  .account button {
+    color: #fff;
+    background: rgb(255 255 255 / 14%);
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 10px;
+    padding: 8px 14px;
+  }
+
+  .content {
+    padding: 28px;
+  }
+
+  .content > .error {
+    margin: 0 0 16px;
+  }
+
+  .banner {
+    background: var(--gradient);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #ecebfa;
+    color: var(--color-2);
+    border-radius: 99px;
+    padding: 3px 10px;
+  }
+
+  .profile {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    max-width: 560px;
+  }
+
+  .avatar {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--gradient);
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .profile dl {
+    min-width: 0;
+  }
+
+  .profile dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .profile dd {
+    font-weight: 600;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Workshops */
+  .other-login {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  a {
+    color: var(--color-2);
+  }
+
+  .success {
+    background: #e4f5ec;
+    color: #12623b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .banner-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .banner-button {
+    border: 0;
+    background: #fff;
+    color: var(--color-1);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .small {
+    font-size: 0.85rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table th,
+  .table td {
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .table th {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .status {
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 3px 10px;
+  }
+
+  .status.on {
+    background: #e4f5ec;
+    color: #12623b;
+  }
+
+  .status.off {
+    background: #fdecea;
+    color: #a3231b;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 860px;
+  }
+
+  fieldset {
+    min-width: 0;
+  }
+
+  legend {
+    float: left;
+    width: 100%;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .fields {
+    clear: both;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .fields label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fields .wide {
+    grid-column: 1 / -1;
+  }
+
+  .fields input,
+  .fields textarea {
+    font-family: inherit;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 400;
+    border: 1px solid #c9ccdf;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .fields .password-field input {
+    padding-right: 68px;
+  }
+
+  .check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .actions .primary {
+    margin-top: 0;
+    padding: 12px 24px;
+  }
+
+  .details h2 {
+    margin-bottom: 12px;
+  }
+
+  .details dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .details dd {
+    font-weight: 600;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .link-button {
+    border: 0;
+    background: none;
+    color: var(--color-2);
+    text-decoration: underline;
+  }
+
+  /* Logo, description and hours */
+  .logo {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+
+  .logo.placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--gradient);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .logo-field > div {
+    min-width: 0;
+  }
+
+  .logo-field label[for='logo'] {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .logo-field input[type='file'] {
+    max-width: 100%;
+  }
+
+  .logo-field .logo,
+  .about .logo {
+    width: 80px;
+    height: 80px;
+    font-size: 1.8rem;
+  }
+
+  .about {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .about > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .about p {
+    white-space: pre-line;
+  }
+
+  .warning {
+    background: #fdf0d6;
+    color: #7a4600;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+
+  /* Service categories */
+  .row-actions {
+    display: flex;
+    gap: 14px;
+  }
+
+  .link-button.danger {
+    color: #a3231b;
+  }
+
+  .error.spaced {
+    margin: 0 0 16px;
+  }
+
+  .picker {
+    clear: both;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0 16px;
+  }
+
+  legend + p,
+  legend + div {
+    clear: both;
+  }
+
+  .services {
+    margin-bottom: 16px;
+  }
+
+  .services ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .services .tag {
+    margin-top: 10px;
+  }
+
+  .tag.offered {
+    background: #e4f5ec;
+    color: #12623b;
+  }
+
+  /* Popup */
+  .modal {
+    margin: auto;
+    width: min(780px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    color: var(--text);
+  }
+
+  .modal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal::backdrop {
+    background: rgb(15 18 45 / 60%);
+  }
+
+  body:has(.modal[open]) {
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--gradient);
+    color: #fff;
+    padding: 14px 20px;
+  }
+
+  .modal-header button {
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  /* Mobile: the sidebar becomes a top bar */
+  @media (max-width: 760px) {
+    /* Each table row becomes a small card */
+    .table thead {
+      display: none;
+    }
+
+    .table,
+    .table tbody,
+    .table tr,
+    .table td {
+      display: block;
+    }
+
+    .table tr {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .table tr:last-child {
+      border-bottom: 0;
+    }
+
+    .table td {
+      border-bottom: 0;
+      padding: 4px 0;
+    }
+
+    .table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .panel {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .sidebar {
+      position: static;
+      height: auto;
+      padding: 16px;
+      gap: 12px;
+      background: var(--gradient);
+    }
+
+    .sidebar nav {
+      flex-direction: row;
+    }
+
+    .account {
+      margin-top: 0;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .account span {
+      min-width: 0;
+    }
+
+    .account button {
+      flex: none;
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    .profile {
+      flex-direction: column;
+    }
+  }
+}

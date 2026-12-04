@@ -1,0 +1,119 @@
+/*
+ * Styles for the customer ("user") side: Tailwind CSS and shadcn/ui.
+ * The admin and manager panels keep using src/styles.css (the "legacy" layer).
+ * This file must be imported before styles.css, because it sets the layer order.
+ */
+@layer theme, legacy, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+/* Tailwind only looks for class names inside src/user, so it can't restyle staff screens. */
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './';
+@import 'tw-animate-css';
+
+/*
+ * There is no dark theme yet. Without this line, shadcn's "dark:" styles would switch on
+ * whenever the visitor's device is in dark mode. They now need a "dark" class instead.
+ */
+@custom-variant dark (&:is(.dark *));
+
+.user-side {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f0;
+  --secondary-foreground: #000000;
+  --muted: #f5f5f5;
+  --muted-foreground: #555555;
+  --accent: #f0f0f0;
+  --accent-foreground: #000000;
+  --destructive: #b3261e;
+  --border: #e4e4e4;
+  --input: #d1d1d1;
+  --ring: #000000;
+  --radius: 0.7rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* The browser reset Tailwind and shadcn expect, applied to the user side only. */
+@layer base {
+  .user-side {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  .user-side *,
+  .user-side ::before,
+  .user-side ::after {
+    border: 0 solid var(--border);
+  }
+
+  .user-side :where(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  .user-side a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  .user-side :where(button, input, textarea) {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+  }
+
+  .user-side :where(ul, ol) {
+    list-style: none;
+  }
+
+  .user-side :where(img, svg) {
+    display: block;
+  }
+}
+
+/*
+ * The brand gradient: black to white.
+ * It stays black until 55% so that white text on top of it can still be read.
+ * Lower that number to bring the white in sooner.
+ */
+@utility bg-brand {
+  background-image: linear-gradient(135deg, #000000 0%, #000000 55%, #ffffff 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.user-side) {
+    scroll-behavior: smooth;
+  }
+}
