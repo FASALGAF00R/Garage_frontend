@@ -593,6 +593,31 @@
     color: #12623b;
   }
 
+  /* Users */
+  .search {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #c9ccdf;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+
+  .pager button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
   /* Popup */
   .modal {
     margin: auto;
@@ -691,6 +716,7 @@
 
     .sidebar nav {
       flex-direction: row;
+      flex-wrap: wrap;
     }
 
     .account {

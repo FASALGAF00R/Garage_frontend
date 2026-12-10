@@ -21,6 +21,13 @@ export default function Dashboard() {
             Open
           </Link>
         </section>
+        <section className="card">
+          <h2>Users</h2>
+          <p className="muted">Customer accounts</p>
+          <Link className="tag" to="/admin/users">
+            Open
+          </Link>
+        </section>
         {upcoming.map(([title, text]) => (
           <section className="card" key={title}>
             <h2>{title}</h2>

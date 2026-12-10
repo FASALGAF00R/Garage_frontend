@@ -4,6 +4,7 @@ const links = [
   ['/admin', 'Dashboard'],
   ['/admin/workshops', 'Workshops'],
   ['/admin/categories', 'Service Categories'],
+  ['/admin/users', 'Users'],
   ['/admin/profile', 'Profile'],
 ];
 

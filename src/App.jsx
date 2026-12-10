@@ -10,6 +10,7 @@ import ManagerServices from './pages/ManagerServices.jsx';
 import MyWorkshop from './pages/MyWorkshop.jsx';
 import Profile from './pages/Profile.jsx';
 import ServiceCategories from './pages/ServiceCategories.jsx';
+import Users from './pages/Users.jsx';
 import EditWorkshop from './pages/EditWorkshop.jsx';
 import Workshops from './pages/Workshops.jsx';
 import SiteLayout from './user/components/SiteLayout.jsx';
@@ -46,6 +47,7 @@ export default function App() {
             <Route path="workshops" element={<Workshops />} />
             <Route path="workshops/:id" element={<EditWorkshop />} />
             <Route path="categories" element={<ServiceCategories />} />
+            <Route path="users" element={<Users />} />
             <Route path="profile" element={<Profile />} />
           </Route>
         </Route>
