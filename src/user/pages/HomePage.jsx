@@ -1,4 +1,4 @@
-import { ArrowRight, CarFront, Check, Gauge, ShieldCheck, UserPlus } from 'lucide-react';
+import { ArrowRight, CalendarPlus, CarFront, Check, Gauge, UserPlus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/user/lib/utils';
 import { useAuth } from '../../auth/AuthContext.jsx';
@@ -17,25 +17,35 @@ const steps = [
     ready: true,
   },
   {
-    icon: ShieldCheck,
-    title: 'Verify your number',
-    text: 'A check that the number is yours, so that only you see your records.',
+    icon: CalendarPlus,
+    title: 'Book or drive in',
+    text: 'Book a day online, or just visit. The workshop writes down your vehicle and what it needs.',
+    ready: true,
   },
   {
     icon: Gauge,
     title: 'Follow your vehicle',
-    text: 'Status, parts and payments will appear in your account.',
+    text: 'Status, parts, bill and payments appear in your account.',
+    ready: true,
   },
 ];
 
 const questions = [
   [
     'What can I do today?',
-    'You can create an account, log in and see your details. Vehicle status, parts history, payments and notifications are still being built.',
+    'Book a service at a workshop, follow the work on your vehicle, see the bill and what you have paid, and look back at the parts changed on each vehicle. Notifications by message are still being built.',
+  ],
+  [
+    'I left my vehicle without booking. Can I follow it?',
+    'Yes. The workshop gives you an 8-letter code when they take your vehicle in. Type it under My jobs and the job appears in your account.',
   ],
   [
     'Why do you ask for my mobile number?',
-    'It is what you log in with. Number verification is not available yet, and no vehicle records are shown until it is.',
+    'It is what you log in with. Number verification is not available yet, so a job joins your account only when you book online or type the code from the workshop. Nobody sees your records just by knowing your number.',
+  ],
+  [
+    'Can I pay online?',
+    'Not yet. You pay at the workshop, and they record it. You can then see every payment and any balance in your account.',
   ],
   ['Is an email address required?', 'No. Email is optional.'],
   [
@@ -102,12 +112,12 @@ function Hero() {
             Your vehicle’s service story, in one place
           </h1>
           <p className={cn('mt-5 max-w-xl text-lg text-white/85', enter, 'delay-150')}>
-            Create your account now. Job status, parts history and payments are on the way.
+            Book a workshop, follow the work on your vehicle, and keep every bill and payment in one place.
           </p>
           <div className={cn('mt-8 flex flex-wrap gap-3', enter, 'delay-300')}>
             <Button asChild size="lg" className="group bg-white text-black hover:bg-white/90">
-              <Link to={user ? '/customer' : '/customer/register'}>
-                {user ? 'Go to my account' : 'Create your account'}
+              <Link to={user ? '/customer/book' : '/customer/register'}>
+                {user ? 'Book a service' : 'Create your account'}
                 <ArrowRight aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1" />
               </Link>
             </Button>
@@ -122,7 +132,7 @@ function Hero() {
           </div>
         </div>
 
-        {/* An illustration of the planned status screen, labelled so it is not read as real data. */}
+        {/* An illustration of the status screen, labelled so it is not read as real data. */}
         <Card className={cn('mx-auto w-full max-w-md text-foreground shadow-2xl', enter, 'delay-300')}>
           <CardHeader>
             <div className="flex items-center justify-between gap-3">
@@ -132,7 +142,7 @@ function Hero() {
               </CardTitle>
               <Badge variant="secondary">Sample preview</Badge>
             </div>
-            <CardDescription>How tracking is planned to look</CardDescription>
+            <CardDescription>How you follow a job in your account</CardDescription>
           </CardHeader>
           <CardContent>
             <ol className="space-y-4">
@@ -156,9 +166,9 @@ export default function HomePage() {
 
       <section id="features" className="scroll-mt-16 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionTitle title="What your account is for" text="Here is what we are building for vehicle owners." />
+          <SectionTitle title="What your account is for" text="Everything about your vehicle’s service, in one place." />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map(({ icon: Icon, title, text }, index) => (
+            {features.map(({ icon: Icon, title, text, ready }, index) => (
               <Reveal key={title} delay={index * 120}>
                 <Card className={cn('group', lift)}>
                   <CardHeader>
@@ -171,7 +181,7 @@ export default function HomePage() {
                     <CardDescription>{text}</CardDescription>
                   </CardHeader>
                   <CardContent className="mt-auto">
-                    <Badge variant="secondary">Coming soon</Badge>
+                    <Badge variant={ready ? 'default' : 'secondary'}>{ready ? 'Available now' : 'Coming soon'}</Badge>
                   </CardContent>
                 </Card>
               </Reveal>
@@ -182,7 +192,7 @@ export default function HomePage() {
 
       <section id="how-it-works" className="scroll-mt-16 bg-muted py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionTitle title="How it works" text="Three steps, starting with your account." />
+          <SectionTitle title="How it works" text="Three steps, from sign-up to a finished job." />
           <ol className="mt-12 grid gap-8 md:grid-cols-3">
             {steps.map(({ icon: Icon, title, text, ready }, index) => (
               <Reveal as="li" key={title} delay={index * 180} className="group text-center">
@@ -222,10 +232,10 @@ export default function HomePage() {
         <Reveal className="bg-brand mx-auto max-w-6xl rounded-2xl px-6 py-12 text-center text-white">
           <h2 className="text-2xl font-bold">{user ? 'Welcome back' : 'Ready to get started?'}</h2>
           <p className="mt-2 text-white/85">
-            {user ? 'Your details are in your account.' : 'Set up your account in about a minute.'}
+            {user ? 'Your jobs, bills and vehicles are in your account.' : 'Set up your account in about a minute.'}
           </p>
           <Button asChild size="lg" className="mt-6 bg-white text-black hover:bg-white/90">
-            <Link to={user ? '/customer' : '/customer/register'}>{user ? 'Open my account' : 'Sign up'}</Link>
+            <Link to="/customer">{user ? 'Open my account' : 'Sign up'}</Link>
           </Button>
         </Reveal>
       </section>

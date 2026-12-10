@@ -1,16 +1,17 @@
 /* Admin and manager panel styles. The layer order is set in user/user.css. */
 @layer legacy {
   :root {
-    /* Change these three colors to restyle the whole admin panel. */
-    --color-1: #1b1f4b;
-    --color-2: #5b3fa8;
-    --color-3: #12767f;
-    --gradient: linear-gradient(135deg, var(--color-1) 0%, var(--color-2) 52%, var(--color-3) 100%);
+    /* Black and white, the same as the customer side (src/user/user.css). */
+    --color-1: #000000;
+    --color-2: #000000;
+    --color-3: #ffffff;
+    /* Stays black until 55%, so white text on it can still be read. */
+    --gradient: linear-gradient(135deg, var(--color-1) 0%, var(--color-2) 55%, var(--color-3) 100%);
 
-    --bg: #f4f5fb;
-    --text: #1a1f36;
-    --muted: #63698a;
-    --line: #e1e3ef;
+    --bg: #f5f5f5;
+    --text: #0a0a0a;
+    --muted: #555555;
+    --line: #e4e4e4;
   }
 
   * {
@@ -42,6 +43,10 @@
 
   button {
     cursor: pointer;
+  }
+
+  input[type='checkbox'] {
+    accent-color: #000;
   }
 
   :focus-visible {
@@ -83,7 +88,7 @@
     background: #fff;
     border-radius: 18px;
     padding: 32px 28px;
-    box-shadow: 0 20px 50px rgb(10 12 40 / 35%);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
     display: flex;
     flex-direction: column;
   }
@@ -96,7 +101,7 @@
 
   .login-card input {
     width: 100%;
-    border: 1px solid #c9ccdf;
+    border: 1px solid #d1d1d1;
     border-radius: 10px;
     padding: 11px 12px;
   }
@@ -128,7 +133,11 @@
     padding: 12px;
     color: #fff;
     font-weight: 700;
-    background: var(--gradient);
+    background: #000;
+  }
+
+  .primary:hover {
+    background: #262626;
   }
 
   .primary:disabled {
@@ -144,8 +153,9 @@
   }
 
   .sidebar {
-    background: linear-gradient(180deg, var(--color-1) 0%, var(--color-2) 55%, var(--color-3) 100%);
-    color: #fff;
+    background: #fff;
+    color: var(--text);
+    border-right: 1px solid var(--line);
     padding: 24px 16px;
     display: flex;
     flex-direction: column;
@@ -175,18 +185,19 @@
   }
 
   .sidebar nav a {
-    color: #fff;
+    color: var(--text);
     text-decoration: none;
     padding: 10px 12px;
     border-radius: 10px;
   }
 
   .sidebar nav a:hover {
-    background: rgb(255 255 255 / 12%);
+    background: #f0f0f0;
   }
 
   .sidebar nav a.active {
-    background: rgb(255 255 255 / 22%);
+    background: #000;
+    color: #fff;
     font-weight: 600;
   }
 
@@ -206,9 +217,9 @@
   }
 
   .account button {
-    color: #fff;
-    background: rgb(255 255 255 / 14%);
-    border: 1px solid rgb(255 255 255 / 45%);
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #d1d1d1;
     border-radius: 10px;
     padding: 8px 14px;
   }
@@ -247,7 +258,7 @@
     margin-top: 14px;
     font-size: 0.75rem;
     font-weight: 600;
-    background: #ecebfa;
+    background: #f0f0f0;
     color: var(--color-2);
     border-radius: 99px;
     padding: 3px 10px;
@@ -420,7 +431,7 @@
     width: 100%;
     font-size: 1rem;
     font-weight: 400;
-    border: 1px solid #c9ccdf;
+    border: 1px solid #d1d1d1;
     border-radius: 10px;
     padding: 10px 12px;
   }
@@ -597,7 +608,7 @@
   .search {
     width: 100%;
     max-width: 420px;
-    border: 1px solid #c9ccdf;
+    border: 1px solid #d1d1d1;
     border-radius: 10px;
     padding: 10px 12px;
     margin-bottom: 16px;
@@ -635,7 +646,7 @@
   }
 
   .modal::backdrop {
-    background: rgb(15 18 45 / 60%);
+    background: rgb(0 0 0 / 60%);
   }
 
   body:has(.modal[open]) {
@@ -652,13 +663,20 @@
     padding: 14px 20px;
   }
 
+  /* A black circle keeps the × visible where the gradient turns white. */
   .modal-header button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
     border: 0;
-    background: none;
+    border-radius: 50%;
+    background: #000;
     color: #fff;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     line-height: 1;
-    padding: 4px 8px;
+    padding: 0;
   }
 
   .modal-body {
@@ -666,8 +684,387 @@
     padding: 20px;
   }
 
+  /* Job cards, bookings and bills */
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #d1d1d1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    max-width: 100%;
+  }
+
+  .fields select {
+    width: 100%;
+  }
+
+  /* A card already draws the box, so a fieldset inside it needs no second one. */
+  .card fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .picker {
+    margin-bottom: 16px;
+  }
+
+  .spaced-top {
+    margin-top: 16px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .toolbar .search {
+    flex: 1 1 280px;
+  }
+
+  .filter {
+    margin-bottom: 16px;
+  }
+
+  .status.warn {
+    background: #fdf0d6;
+    color: #7a4600;
+  }
+
+  .status.info {
+    background: #f0f0f0;
+    color: #333;
+  }
+
+  .status.done {
+    background: #000;
+    color: #fff;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stats .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .stats .stat:hover {
+    border-color: #000;
+  }
+
+  .stat strong {
+    font-size: 1.6rem;
+    overflow-wrap: anywhere;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab {
+    border: 1px solid #d1d1d1;
+    background: #fff;
+    color: var(--text);
+    border-radius: 99px;
+    padding: 8px 14px;
+    font-weight: 600;
+  }
+
+  .tab.active {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .booking-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .booking-head h2 {
+    overflow-wrap: anywhere;
+  }
+
+  dl.inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin: 12px 0;
+  }
+
+  dl.inline dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  dl.inline dd {
+    font-weight: 600;
+  }
+
+  .note {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .tag.today {
+    margin: 0 0 0 8px;
+    background: #000;
+    color: #fff;
+  }
+
+  .small-button {
+    margin-top: 0;
+    padding: 8px 16px;
+  }
+
+  .danger-button {
+    background: #a3231b;
+  }
+
+  .danger-button:hover {
+    background: #8a1d17;
+  }
+
+  .row-actions {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cards-grid.two {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-bottom: 16px;
+  }
+
+  .card + .card,
+  .cards-grid + .card,
+  .code-box + .cards-grid,
+  .card + .cards-grid {
+    margin-top: 16px;
+  }
+
+  /* Cards inside a grid are spaced by the grid, not by this. */
+  .cards-grid > .card {
+    margin-top: 0;
+  }
+
+  .card-head {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .details .pre {
+    white-space: pre-line;
+  }
+
+  .status-actions {
+    margin-top: 8px;
+  }
+
+  .code-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    border: 2px dashed #000;
+    margin-bottom: 16px;
+  }
+
+  .code-box p {
+    flex: 1 1 260px;
+  }
+
+  .code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 1.8rem;
+    letter-spacing: 0.12em;
+    background: #000;
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 16px;
+  }
+
+  .timeline {
+    list-style: none;
+    margin-top: 14px;
+    border-left: 2px solid var(--line);
+    padding-left: 16px;
+  }
+
+  .timeline li {
+    padding-bottom: 14px;
+  }
+
+  .timeline li p {
+    margin-top: 4px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline .muted {
+    margin-left: 8px;
+  }
+
+  .update-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .update-form textarea {
+    width: 100%;
+  }
+
+  .bill-table th.num,
+  .bill-table td.num,
+  .table th.num,
+  .table td.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .bill-table td:last-child {
+    white-space: nowrap;
+  }
+
+  .bill-table input,
+  .bill-table select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+  }
+
+  .bill-table select {
+    min-width: 92px;
+  }
+
+  .bill-table td:nth-child(3) input,
+  .bill-table td:nth-child(4) input {
+    min-width: 80px;
+  }
+
+  .add-lines {
+    margin: 12px 0;
+  }
+
+  .discount {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 280px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .discount input {
+    padding: 10px 12px;
+    border: 1px solid #d1d1d1;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  .totals {
+    max-width: 340px;
+    margin: 16px 0 16px auto;
+  }
+
+  .totals div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 0;
+  }
+
+  .totals dt {
+    color: var(--muted);
+  }
+
+  .totals .grand {
+    border-top: 2px solid #000;
+    margin-top: 6px;
+    padding-top: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .totals .grand dt {
+    color: var(--text);
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  /* Printing a bill: only the bill and payments, without the menu and buttons */
+  @media print {
+    .sidebar,
+    .banner,
+    .no-print {
+      display: none !important;
+    }
+
+    .print-only {
+      display: block;
+    }
+
+    .panel {
+      display: block;
+    }
+
+    .content {
+      padding: 0;
+    }
+
+    .card {
+      border: 0;
+      padding: 0 0 16px;
+    }
+
+    body {
+      background: #fff;
+    }
+  }
+
   /* Mobile: the sidebar becomes a top bar */
   @media (max-width: 760px) {
+    .totals {
+      margin-left: 0;
+      max-width: none;
+    }
+
     /* Each table row becomes a small card */
     .table thead {
       display: none;
@@ -711,7 +1108,8 @@
       height: auto;
       padding: 16px;
       gap: 12px;
-      background: var(--gradient);
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .sidebar nav {

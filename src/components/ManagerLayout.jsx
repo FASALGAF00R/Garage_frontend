@@ -3,8 +3,12 @@ import PanelLayout from './PanelLayout.jsx';
 import WorkshopLogo from './WorkshopLogo.jsx';
 
 const links = [
-  ['/manager', 'My Workshop'],
+  ['/manager', 'Overview'],
+  ['/manager/bookings', 'Bookings'],
+  ['/manager/job-cards', 'Job Cards'],
+  ['/manager/vehicles', 'Vehicles'],
   ['/manager/services', 'Service Categories'],
+  ['/manager/workshop', 'My Workshop'],
 ];
 
 export default function ManagerLayout() {
